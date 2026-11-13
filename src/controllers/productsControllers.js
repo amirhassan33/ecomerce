@@ -110,7 +110,8 @@ export const getProductById = async (req, res) => {
 
 export const getAllProducts = async (req, res) => {
     try {
-        const products = await ProductModel.find()
+        // Evita hidratar documentos Mongoose completos en esta respuesta de lectura.
+        const products = await ProductModel.find().lean()
         return res.status(200).json(products)
     } catch (error) {
         return res

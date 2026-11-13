@@ -44,6 +44,16 @@ app.use(csrfProtection)
 // Vercel puede atender solicitudes sin esperar el arranque tradicional.
 // Todas las rutas que consultan MongoDB esperan una conexión lista.
 app.use('/api', async (req, res, next) => {
+    // Una sesión anónima se rechaza antes de tocar MongoDB. Si hay cookie,
+    // seguimos conectando porque profile necesita leer al usuario.
+    if (
+        req.method === 'GET' &&
+        req.path === '/auth/profile' &&
+        !req.cookies?.accessToken
+    ) {
+        return next()
+    }
+
     try {
         await connectDB()
         next()

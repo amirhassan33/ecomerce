@@ -40,7 +40,7 @@ export const createOrderEmailRecoveryService = ({
                 },
             },
             {
-                new: true,
+                returnDocument: 'after',
                 sort: { createdAt: 1 },
             }
         )
@@ -113,7 +113,7 @@ export const createOrderEmailRecoveryService = ({
                 },
             },
             {
-                new: true,
+                returnDocument: 'after',
                 sort: { createdAt: 1 },
             }
         )

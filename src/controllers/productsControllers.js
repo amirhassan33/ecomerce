@@ -71,7 +71,7 @@ export const updateProduct = async (req, res) => {
         const updatedProduct = await ProductModel.findByIdAndUpdate(
             req.params.id,
             validateData,
-            { new: true, runValidators: true }
+            { returnDocument: 'after', runValidators: true }
         )
         if (!updatedProduct) {
             return res.status(404).json({ message: 'Producto no encontrado' })

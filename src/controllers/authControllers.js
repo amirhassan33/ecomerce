@@ -201,7 +201,7 @@ export const resetPassword = async (req, res) => {
                 },
             },
             {
-                new: true,
+                returnDocument: 'after',
             }
         )
 
